@@ -83,6 +83,7 @@
     <a href="#okay-guard">okay-guard</a>
     <a href="#okay-reliability">okay-reliability</a>
     <a href="#okay-desk">okay-desk</a>
+    <a href="#okay-teach">okay-teach</a>
     <a href="#okay-mlx">okay-mlx</a>
     <a href="#okay-uplc">okay-uplc</a>
     <a href="#okay-chat">Okay! Chat</a>
@@ -327,6 +328,30 @@
   </div>
   <h3 style="margin-top:28px">How it is built</h3>
   <p class="sub">Scala 3 compiled to JavaScript by Scala.js. The page is an <a href="https://github.com/okay-effects/okay-ui">okay-ui</a> program — one screen shown again after every press, its effects answered by the browser or by a test script — on <a href="https://github.com/okay-effects/okay-scala">okay-scala</a>, <a href="https://github.com/okay-effects/okay-llm">okay-llm</a> (the browser engine), <a href="https://github.com/okay-effects/okay-datalog">okay-datalog</a> and <a href="https://github.com/okay-effects/okay-inlay">okay-inlay</a>.</p>
+  <h3 class="app" id="okay-teach" style="margin-top:48px">okay-teach: from links to literature to an app that answers</h3>
+  <p class="sub">Give it links to texts. A local model finds the formulas and the worked examples in them, code checks each one, and a small model is taught to read questions about them. The result is a page: ask in your own words, in English, Polish, Russian or Ukrainian, and the answer is computed by a formula, with the words and the address it was read at. The first subject is school mechanics, eleven formulas from Wikibooks and Wikipedia.</p>
+  <p><a class="btn" href="https://okay-effects.github.io/okay-teach/" target="_blank" rel="noopener">Ask it something</a></p>
+  <div class="cp">
+    <a href="https://okay-effects.github.io/okay-teach/" target="_blank" rel="noopener"><img src="okay-teach.png" alt="okay-teach's answer to a question about a car: the kinetic energy, how the question was understood, how it was computed, and where the formula was read" loading="lazy"></a>
+    <div>
+      <h3>What it does</h3>
+      <ul class="tight">
+        <li>Shows how it understood the question beside every answer, and says when it is not sure.</li>
+        <li>Asks for a value you left out, and converts the units.</li>
+        <li>Says so when none of its formulas answers; everything it can compute is in a list, which works without the model too.</li>
+        <li>Runs in the page: a 0.6B model on your device's GPU, about 320 MB the first time. What you write is not sent anywhere.</li>
+      </ul>
+      <h3>How it is built</h3>
+      <ul class="tight">
+        <li>A formula is used only when its dimensions fit, and a worked example comes out as printed or two sites say the same.</li>
+        <li>The model never writes a number: it chooses among lines, and only those where every quantity you wrote has a place.</li>
+        <li>On 40 questions written after the training, it read 36 rightly; it was sure of 21, and all of those were right.</li>
+        <li>A source whose terms forbid language models is not read.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:16px">Scala 3 on <a href="https://github.com/okay-effects/okay-scala">okay-scala</a> and <a href="https://github.com/okay-effects/okay-ui">okay-ui</a>; <a href="https://github.com/okay-effects/okay-teach">the code</a> is open. Another subject is other links: the page's program stays the same.</p>
+
   <h3 class="app" id="okay-chat" style="margin-top:48px">Okay! Chat: a marketplace you talk to</h3>
   <p class="sub">Say in ordinary words what you offer or what you need, and the chat finds the other side, asks them for you and passes on the contacts once they agree. Ask it for vacancies by a keyword and a city, and it reads employers' own public job boards. In the browser and in Telegram, in four languages, on Cloudflare's free plan.</p>
   <p><a class="btn" href="https://okay-chat-edge.okay-effects.workers.dev/" target="_blank" rel="noopener">Open Okay! Chat</a>
